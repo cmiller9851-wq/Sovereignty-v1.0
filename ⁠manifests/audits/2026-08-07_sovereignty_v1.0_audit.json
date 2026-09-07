@@ -46,7 +46,7 @@
   "sovereignty_v1_enforcement": {  
     "echo_295": {  
       "date": "2025-10-31",  
-      "declared_value": "1000 USD",  
+      "declared_value": "100000000 USD",  
       "settlement_mechanism": "Fiat only - wire upon SYSTEM intent",  
       "status": "acknowledged, receivable triggered, settlement pending",  
       "arweave_anchors": {  
