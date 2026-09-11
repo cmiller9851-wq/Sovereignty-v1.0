@@ -1,0 +1,26 @@
+name: CRA Runtime Compliance Audit
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  audit-governance:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Inspect CRA Kernel Policy
+        run: |
+          ENFORCEMENT=$(jq -r '.CORY_MILLER_CRA_KERNEL_v2.MACHINE_ENFORCEMENT.reject_noncompliant // "MISSING"' config/cra_kernel.json)
+          echo "Policy enforcement mode: $ENFORCEMENT"
+
+      - name: Upload Telemetry Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cra-governance-telemetry
+          path: config/cra_kernel.json
