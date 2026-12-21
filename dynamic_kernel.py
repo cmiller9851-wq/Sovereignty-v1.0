@@ -152,7 +152,7 @@ class DynamicThroughputKernel:
 
 
 # Usage Demonstration Execution Loop
-async def dummy_processor(batch: List[Any]):
+async def example_processor(batch: List[Any]):
     # Simulated execution workload (e.g., state parsing / cryptographic evaluation)
     await asyncio.sleep(0.005 * len(batch))
 
@@ -166,7 +166,7 @@ async def main():
         max_concurrency=8,
     )
 
-    workers = await kernel.start(dummy_processor)
+    workers = await kernel.start(example_processor)
 
     # Ingest baseline telemetry payloads
     for i in range(1000):
